@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,382 +10,532 @@
 </head>
 
 <body>
-<div class="container">
+    <div class="container">
 
-    <header class="header">
-        <span class="hero-label">Linear Systems Solver</span>
-        <h1>Gaussian | Gauss-Jordan</h1>
-        <p>حل أنظمة المعادلات الخطية خطوة بخطوة</p>
-        <p class="hero-text">
-            Type in the coefficients of your system, pick Gaussian or Gauss-Jordan elimination,
-            and watch the matrix being reduced one row operation at a time until the final solution appears.
-        </p>
-        <ul class="hero-chips">
-            <li>Exact fraction arithmetic</li>
-            <li>Every row operation shown</li>
-            <li>Echelon &amp; reduced echelon forms</li>
-            <li>Detects unique, infinite or no solution</li>
-        </ul>
-    </header>
+        <header class="header">
+            <span class="hero-label">Linear Systems Solver</span>
+            <h1>Gaussian | Gauss-Jordan</h1>
+            <p>حل أنظمة المعادلات الخطية خطوة بخطوة</p>
+            <p class="hero-text">
+                Type in the coefficients of your system, pick Gaussian or Gauss-Jordan elimination,
+                and watch the matrix being reduced one row operation at a time until the final solution appears.
+            </p>
+            <ul class="hero-chips">
+                <li>Exact fraction arithmetic</li>
+                <li>Every row operation shown</li>
+                <li>Echelon &amp; reduced echelon forms</li>
+                <li>Detects unique, infinite or no solution</li>
+            </ul>
+        </header>
 
-    <section id="solver" class="input-card">
-        <div class="settings">
-            <div class="input-group">
-                <label for="variablesCount">عدد المجهولات</label>
-                <select id="variablesCount">
-                    <option value="1">1</option>
-                    <option value="2">2</option>
-                    <option value="3" selected>3</option>
-                    <option value="4">4</option>
-                    <option value="5">5</option>
-                    <option value="6">6</option>
-                    <option value="7">7</option>
-                    <option value="8">8</option>
-                    <option value="9">9</option>
-                    <option value="10">10</option>
-                    <option value="11">11</option>
-                    <option value="12">12</option>
-                    <option value="13">13</option>
-                    <option value="14">14</option>
-                    <option value="15">15</option>
-                    <option value="16">16</option>
-                    <option value="17">17</option>
-                    <option value="18">18</option>
-                    <option value="19">19</option>
-                    <option value="20">20</option>
-                </select>
+        <section id="solver" class="input-card">
+            <div class="settings">
+                <div class="input-group">
+                    <label for="variablesCount">عدد المجهولات</label>
+                    <select id="variablesCount">
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3" selected>3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                        <option value="7">7</option>
+                        <option value="8">8</option>
+                        <option value="9">9</option>
+                        <option value="10">10</option>
+                        <option value="11">11</option>
+                        <option value="12">12</option>
+                        <option value="13">13</option>
+                        <option value="14">14</option>
+                        <option value="15">15</option>
+                        <option value="16">16</option>
+                        <option value="17">17</option>
+                        <option value="18">18</option>
+                        <option value="19">19</option>
+                        <option value="20">20</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="equationsCount">عدد المعادلات</label>
+                    <select id="equationsCount">
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3" selected>3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                        <option value="7">7</option>
+                        <option value="8">8</option>
+                        <option value="9">9</option>
+                        <option value="10">10</option>
+                        <option value="11">11</option>
+                        <option value="12">12</option>
+                        <option value="13">13</option>
+                        <option value="14">14</option>
+                        <option value="15">15</option>
+                        <option value="16">16</option>
+                        <option value="17">17</option>
+                        <option value="18">18</option>
+                        <option value="19">19</option>
+                        <option value="20">20</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="mode">نوع الحل</label>
+                    <select id="mode">
+                        <option value="REF">Gaussian → Row Echelon Form</option>
+                        <option value="RREF" selected>Gauss-Jordan → Reduced Row Echelon Form</option>
+                    </select>
+                </div>
             </div>
 
-            <div class="input-group">
-                <label for="equationsCount">عدد المعادلات</label>
-                <select id="equationsCount">
-                    <option value="1">1</option>
-                    <option value="2">2</option>
-                    <option value="3" selected>3</option>
-                    <option value="4">4</option>
-                    <option value="5">5</option>
-                    <option value="6">6</option>
-                    <option value="7">7</option>
-                    <option value="8">8</option>
-                    <option value="9">9</option>
-                    <option value="10">10</option>
-                    <option value="11">11</option>
-                    <option value="12">12</option>
-                    <option value="13">13</option>
-                    <option value="14">14</option>
-                    <option value="15">15</option>
-                    <option value="16">16</option>
-                    <option value="17">17</option>
-                    <option value="18">18</option>
-                    <option value="19">19</option>
-                    <option value="20">20</option>
-                </select>
+            <div class="equation-help">
+                <strong>طريقة الإدخال:</strong>
+                <span>اكتب معاملات كل معادلة فقط (x1 … xn) ثم القيمة B.</span>
             </div>
 
-            <div class="input-group">
-                <label for="mode">نوع الحل</label>
-                <select id="mode">
-                    <option value="REF">Gaussian → Row Echelon Form</option>
-                    <option value="RREF" selected>Gauss-Jordan → Reduced Row Echelon Form</option>
-                </select>
+            <!-- start input grid (populated by JS) -->
+            <div class="grid-wrapper">
+                <table id="inputGrid"></table>
             </div>
-        </div>
+            <!-- End input grid -->
 
-        <div class="equation-help">
-            <strong>طريقة الإدخال:</strong>
-            <span>اكتب معاملات كل معادلة فقط (x1 … xn) ثم القيمة B.</span>
-        </div>
+            <div class="input-actions">
+                <button id="solveBtn" class="primary-btn">بناء المصفوفة وحلها</button>
+                <button id="clearBtn" class="danger-btn">مسح الإدخال</button>
+            </div>
+        </section>
 
-        <div class="grid-wrapper">
-            <table id="inputGrid"></table>
-        </div>
+        <!-- Solution Output: Augmented matrix, final result, and step-by-step reduction (populated by JS) -->
+        <section id="stepsCard" class="steps-card hidden">
+            <div id="statusMessage" class="status-message"></div>
 
-        <div class="input-actions">
-            <button id="solveBtn" class="primary-btn">بناء المصفوفة وحلها</button>
-            <button id="clearBtn" class="danger-btn">مسح الإدخال</button>
-        </div>
-    </section>
+            <div class="matrix-title">Augmented Matrix</div>
 
-    <section id="stepsCard" class="steps-card hidden">
-        <div id="statusMessage" class="status-message">في انتظار إدخال المعاملات...</div>
-
-        <div class="matrix-title">Augmented Matrix</div>
-
-        <div class="matrix-wrapper">
-            <table id="matrixTable"></table>
-        </div>
-
-        <div id="resultBox" class="result-box hidden"></div>
-
-        <button id="toggleStepsBtn" class="primary-btn steps-toggle" disabled>إظهار خطوات الحل</button>
-
-        <div id="stepsSection" class="hidden">
-            <h3 class="steps-title">Steps</h3>
-
-            <div id="stepsGrid" class="steps-grid"></div>
-        </div>
-    </section>
-
-    <section id="operations" class="info-card">
-        <h2>Elementary row operations</h2>
-        <div class="operations-grid">
-            <div class="operation"><span>1</span><div><h3>Multiply a row (equation) by a non zero constant</h3><p>Ri → kRi</p></div></div>
-            <div class="operation"><span>2</span><div><h3>Interchange two rows (equations)</h3><p>Ri ↔ Rj</p></div></div>
-            <div class="operation"><span>3</span><div><h3>Add a multiple of one row (equation) to another row (equation)</h3><p>Ri → Ri + kRj</p></div></div>
-        </div>
-    </section>
-
-    <section id="properties" class="info-card">
-        <h2>Properties of linear equation</h2>
-        <ol class="text-list ltr">
-            <li>Doesn't involve any roots of variables.</li>
-            <li>All variables are only of power 1.</li>
-            <li>All variables don't appear as arguments for trigonometric, logarithmic, or exponential function.</li>
-        </ol>
-    </section>
-
-    <section id="solution-types" class="info-card">
-        <h2>Three possibilities of linear system of equations</h2>
-
-        <div class="types-grid">
-            <div class="type-box">
-                <h3>Consistent System</h3>
-                <p>System of equations that has at least one solution.</p>
-                <ol class="text-list ltr">
-                    <li>Has exactly one solution.</li>
-                    <li>Has infinitely many solutions.</li>
-                </ol>
+            <div class="matrix-wrapper">
+                <table id="matrixTable"></table>
             </div>
 
-            <div class="type-box inconsistent">
-                <h3>Inconsistent System</h3>
-                <p>System of equations that has no solution.</p>
-                <ol class="text-list ltr" start="3">
-                    <li>Has no solution.</li>
-                </ol>
+            <div id="resultBox" class="result-box hidden"></div>
+
+            <button id="toggleStepsBtn" class="primary-btn steps-toggle" disabled>إظهار خطوات الحل</button>
+
+            <div id="stepsSection" class="hidden">
+                <h3 class="steps-title">Steps</h3>
+
+                <div id="stepsGrid" class="steps-grid"></div>
             </div>
-        </div>
+        </section>
+        <!-- End Solution Output -->
 
-        <h3 class="sub-heading">Geometric meaning (two lines in a plane)</h3>
-
-        <div class="case-grid">
-            <div class="case-card">
-                <div class="case-title"><span>1</span>The line L₁ intersects line L₂ at only one point. <br><br>(One Solution)</div>
-                <img src="./Unique_solution.png" alt="One Solution">
-                <div class="case-equations"><div>2x + y = 4</div><div>x + y = 2</div></div>
-                <div class="case-solution">Solution: <b>x = 2 , y = 0</b></div>
-                <button class="primary-btn try-btn" data-matrix="[[2,1,4],[1,1,2]]">جرّب في الحاسبة</button>
+        <section id="operations" class="info-card">
+            <h2>Elementary row operations</h2>
+            <div class="operations-grid">
+                <div class="operation"><span>1</span>
+                    <div>
+                        <h3>Multiply a row (equation) by a non zero constant</h3>
+                        <p>Ri → kRi</p>
+                    </div>
+                </div>
+                <div class="operation"><span>2</span>
+                    <div>
+                        <h3>Interchange two rows (equations)</h3>
+                        <p>Ri ↔ Rj</p>
+                    </div>
+                </div>
+                <div class="operation"><span>3</span>
+                    <div>
+                        <h3>Add a multiple of one row (equation) to another row (equation)</h3>
+                        <p>Ri → Ri + kRj</p>
+                    </div>
+                </div>
             </div>
+        </section>
 
-            <div class="case-card">
-                <div class="case-title"><span>2</span>The line L₁ coincides with line L₂. <br><br>(Infinite Solutions)</div>
-                <img src="./Infinite_solutions.png" alt="Infinite Solutions">
-                <div class="case-equations"><div>2x + 2y = 4</div><div>x + y = 2</div></div>
-                <div class="case-solution">Solution: <b>Infinitely many solutions</b></div>
-                <button class="primary-btn try-btn" data-matrix="[[2,2,4],[1,1,2]]">جرّب في الحاسبة</button>
-            </div>
-
-            <div class="case-card">
-                <div class="case-title"><span>3</span>The lines L₁, L₂ are parallel. <br><br>(No Solution)</div>
-                <img src="./No_solution.png" alt="No Solution">
-                <div class="case-equations"><div>x + y = 4</div><div>2x + 2y = 6</div></div>
-                <div class="case-solution">Solution: <b>No Solution</b></div>
-                <button class="primary-btn try-btn" data-matrix="[[1,1,4],[2,2,6]]">جرّب في الحاسبة</button>
-            </div>
-        </div>
-    </section>
-
-    <section id="homogeneous" class="info-card">
-        <h2>Homogeneous System نظام معادلات خطية متجانس</h2>
-
-        <p class="homo-def">
-            <b>Definition:</b> A system in which all constants are zero.
-            <span class="rtl-text">(كل الثوابت قيمتها صفر، أي أن عمود B كله أصفار)</span>
-        </p>
-
-        <div class="note-box">
-            <div class="note-label">Notes</div>
-
+        <section id="properties" class="info-card">
+            <h2>Properties of linear equation</h2>
             <ol class="text-list ltr">
-                <li>
-                    Homogeneous System &amp; Number of Equations &lt; Number of Variables
-                    <span class="arrow">⇒</span> Infinite Solutions
-                    <div class="rtl-text">يبقى له عدد لا نهائي من الحلول.</div>
-                    <div class="btn-row">
-                        <button class="primary-btn try-btn" data-matrix="[[1,1,1,0],[1,-1,2,0]]">جرّب في الحاسبة</button>
-                    </div>
-                </li>
-
-                <li>
-                    Homogeneous System &amp; Number of Equations = Number of Variables
-                    <span class="arrow">⇒</span> Unique Solution or Infinite Solutions
-                    <div class="rtl-text">يبقى له حل وحيد وهو الحل الصفري (Trivial Solution)، أو عدد لا نهائي من الحلول.</div>
-                    <ul class="sub-list rtl-text">
-                        <li><b>Unique Solution:</b> لو كل المتغيرات لها leading.</li>
-                        <li><b>Infinite Solutions:</b> لو فيه Free Variables.</li>
-                    </ul>
-                    <div class="btn-row">
-                        <button class="primary-btn try-btn" data-matrix="[[1,1,0],[1,-1,0]]">جرّب في الحاسبة (حل وحيد)</button>
-                        <button class="primary-btn try-btn" data-matrix="[[1,2,-1,0],[2,1,1,0],[1,-1,2,0]]">جرّب في الحاسبة (حلول لا نهائية)</button>
-                    </div>
-                </li>
-
-                <li>
-                    Homogeneous System &amp; Number of Equations &gt; Number of Variables
-                    <span class="arrow">⇒</span> Unique Solution or Infinite Solutions
-                    <div class="rtl-text">يبقى له حل وحيد وهو الحل الصفري (Trivial Solution)، أو عدد لا نهائي من الحلول.</div>
-                    <ul class="sub-list rtl-text">
-                        <li><b>Unique Solution:</b> لو كل المتغيرات لها leading.</li>
-                        <li><b>Infinite Solutions:</b> لو فيه Free Variables.</li>
-                    </ul>
-                    <div class="btn-row">
-                        <button class="primary-btn try-btn" data-matrix="[[1,1,0],[1,-1,0],[2,3,0]]">جرّب في الحاسبة (حل وحيد)</button>
-                        <button class="primary-btn try-btn" data-matrix="[[1,1,0],[2,2,0],[3,3,0]]">جرّب في الحاسبة (حلول لا نهائية)</button>
-                    </div>
+                <li>Doesn't involve any roots of variables.</li>
+                <li>All variables are only of power 1.</li>
+                <li>All variables don't appear as arguments for trigonometric, logarithmic, or exponential function.
                 </li>
             </ol>
-        </div>
+        </section>
 
-        <p class="homo-extra rtl-text">
-            ملاحظات إضافية: النظام المتجانس (Homogeneous) دائماً متسق (Consistent) لأن الحل الصفري (Trivial Solution) يحققه دائماً.
-            (مثال 9 في قسم الأمثلة).
-            <br>
-            القاعدة المهمة: كل Homogeneous System هو Consistent، لكن مش كل Consistent System هو Homogeneous.
-        </p>
-    </section>
+        <section id="solution-types" class="info-card">
+            <h2>Three possibilities of linear system of equations</h2>
 
-    <section id="ref-form" class="info-card">
-        <h2>Row-Echelon Form</h2>
-        <ol class="text-list">
-            <li>
-                إذا وجد صف غير صفري فإن قيمة أول عنصر غير صفري تكون 1 (<u>Leading 1</u>)
-                <table class="mx"><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>2</td><td>-1</td></tr><tr><td>0</td><td>0</td><td>0</td></tr></table>
-            </li>
-            <li>
-                إذا وجدت صفوف صفرية فإنها تكون في أسفل المصفوفة
-                <table class="mx"><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>0</td></tr></table>
-            </li>
-            <li>
-                إذا وجد 2 leading متتاليين فإن الـ leading الأسفل يكون على يمين الـ leading الأعلى
-                <table class="mx"><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td></tr><tr><td>0</td><td>0</td><td>0</td></tr></table>
-                <table class="mx"><tr><td>1</td><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td></tr></table>
-                <table class="mx"><tr><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td></tr></table>
-            </li>
-        </ol>
-    </section>
+            <div class="types-grid">
+                <div class="type-box">
+                    <h3>Consistent System</h3>
+                    <p>System of equations that has at least one solution.</p>
+                    <ol class="text-list ltr">
+                        <li>Has exactly one solution.</li>
+                        <li>Has infinitely many solutions.</li>
+                    </ol>
+                </div>
 
-    <section id="rref-form" class="info-card">
-        <h2>Reduced Row-Echelon Form</h2>
-        <ol class="text-list">
-            <li>المصفوفة تكون في الـ Row-Echelon Form</li>
-            <li>
-                إذا وجد عمود به leading فإن باقي جميع عناصر العمود تساوي صفر
-                <table class="mx"><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>0</td><td>0</td></tr></table>
-                <table class="mx"><tr><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td></tr></table>
-            </li>
-        </ol>
-    </section>
-
-    <section id="gaussian" class="info-card">
-        <h2>Gaussian Elimination</h2>
-        <ol class="text-list">
-            <li>حدد أول عمود غير صفري على يسار المصفوفة.</li>
-            <li>نجعل أول قيمة في العمود السابق تحديده لا تساوي صفر وذلك باستخدام العملية الثانية.</li>
-            <li>نجعل أول قيمة في العمود السابق تساوي 1 وذلك باستخدام العملية الأولى، ونسميه <u>Leading 1</u>.</li>
-            <li>نجعل القيم أسفل الـ leading أصفار وذلك باستخدام العملية الثالثة.</li>
-            <li>نعتبر الصف الأول غير موجود ثم نكرر العمليات الخمسه للوصول إلى الـ Row-Echelon Form.</li>
-        </ol>
-    </section>
-
-    <section id="gauss-jordan" class="info-card">
-        <h2>Gauss-Jordan Elimination</h2>
-        <ol class="text-list">
-            <li>حدد أول عمود غير صفري على يسار المصفوفة.</li>
-            <li>نجعل أول قيمة في العمود السابق تحديده لا تساوي صفر وذلك باستخدام العملية الثانية.</li>
-            <li>نجعل أول قيمة في العمود السابق تساوي 1 وذلك باستخدام العملية الأولى، ونسميه <u>Leading 1</u>.</li>
-            <li>نجعل باقي عناصر العمود أصفار (القيم أسفل وأعلى الـ leading) باستخدام العملية الثالثة.</li>
-            <li>نعتبر الصف الأول غير موجود ثم نكرر العمليات الخمسه للوصول إلى Reduced Row-Echelon Form.</li>
-        </ol>
-    </section>
-
-    <section id="examples" class="info-card">
-        <h2>Solved Examples</h2>
-        <p class="examples-note">اضغط على «جرّب المثال» ليتم إدخال المعاملات وحلها تلقائياً، ثم قارن نتيجة البرنامج بالحل المكتوب في المثال.</p>
-        <div id="examplesGrid" class="examples-grid"></div>
-    </section>
-
-    <section id="applications" class="info-card">
-        <h2>Applications in Programming</h2>
-        <p class="examples-note">الطرق دي (Gaussian و Gauss-Jordan) من أهم الخوارزميات اللي بتتستخدم في البرمجة كل يوم، حتى لو مش شايفها مباشرة. دي أشهر استخداماتها:</p>
-
-        <div class="uses-grid">
-            <div class="use-card">
-                <h3>حل أنظمة المعادلات الخطية</h3>
-                <p>أي برنامج محتاج يحل عدة معادلات مع بعض بيستخدم نفس الفكرة. مكتبات زي NumPy و MATLAB بتحل الأنظمة باستخدام LU Decomposition، وهي صورة منظمة من Gaussian Elimination.</p>
+                <div class="type-box inconsistent">
+                    <h3>Inconsistent System</h3>
+                    <p>System of equations that has no solution.</p>
+                    <ol class="text-list ltr" start="3">
+                        <li>Has no solution.</li>
+                    </ol>
+                </div>
             </div>
 
-            <div class="use-card">
-                <h3>إيجاد معكوس المصفوفة (Inverse)</h3>
-                <p>بنكتب المصفوفة جنب مصفوفة الوحدة على الشكل [ A | I ] ونطبق Gauss-Jordan، فتتحول لـ [ I | A⁻¹ ] ونطلع المعكوس مباشرة.</p>
+            <h3 class="sub-heading">Geometric meaning (two lines in a plane)</h3>
+
+            <div class="case-grid">
+                <div class="case-card">
+                    <div class="case-title"><span>1</span>The line L₁ intersects line L₂ at only one point. <br><br>(One
+                        Solution)</div>
+                    <img src="./Unique_solution.png" alt="One Solution">
+                    <div class="case-equations">
+                        <div>2x + y = 4</div>
+                        <div>x + y = 2</div>
+                    </div>
+                    <div class="case-solution">Solution: <b>x = 2 , y = 0</b></div>
+                    <button class="primary-btn try-btn" data-matrix="[[2,1,4],[1,1,2]]">جرّب في الحاسبة</button>
+                </div>
+
+                <div class="case-card">
+                    <div class="case-title"><span>2</span>The line L₁ coincides with line L₂. <br><br>(Infinite
+                        Solutions)</div>
+                    <img src="./Infinite_solutions.png" alt="Infinite Solutions">
+                    <div class="case-equations">
+                        <div>2x + 2y = 4</div>
+                        <div>x + y = 2</div>
+                    </div>
+                    <div class="case-solution">Solution: <b>Infinitely many solutions</b></div>
+                    <button class="primary-btn try-btn" data-matrix="[[2,2,4],[1,1,2]]">جرّب في الحاسبة</button>
+                </div>
+
+                <div class="case-card">
+                    <div class="case-title"><span>3</span>The lines L₁, L₂ are parallel. <br><br>(No Solution)</div>
+                    <img src="./No_solution.png" alt="No Solution">
+                    <div class="case-equations">
+                        <div>x + y = 4</div>
+                        <div>2x + 2y = 6</div>
+                    </div>
+                    <div class="case-solution">Solution: <b>No Solution</b></div>
+                    <button class="primary-btn try-btn" data-matrix="[[1,1,4],[2,2,6]]">جرّب في الحاسبة</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="homogeneous" class="info-card">
+            <h2>Homogeneous System نظام معادلات خطية متجانس</h2>
+
+            <p class="homo-def">
+                <b>Definition:</b> A system in which all constants are zero.
+                <span class="rtl-text">(كل الثوابت قيمتها صفر، أي أن عمود B كله أصفار)</span>
+            </p>
+
+            <div class="note-box">
+                <div class="note-label">Notes</div>
+
+                <ol class="text-list ltr">
+                    <li>
+                        Homogeneous System &amp; Number of Equations &lt; Number of Variables
+                        <span class="arrow">⇒</span> Infinite Solutions
+                        <div class="rtl-text">يبقى له عدد لا نهائي من الحلول.</div>
+                        <div class="btn-row">
+                            <button class="primary-btn try-btn" data-matrix="[[1,1,1,0],[1,-1,2,0]]">جرّب في
+                                الحاسبة</button>
+                        </div>
+                    </li>
+
+                    <li>
+                        Homogeneous System &amp; Number of Equations = Number of Variables
+                        <span class="arrow">⇒</span> Unique Solution or Infinite Solutions
+                        <div class="rtl-text">يبقى له حل وحيد وهو الحل الصفري (Trivial Solution)، أو عدد لا نهائي من
+                            الحلول.</div>
+                        <ul class="sub-list rtl-text">
+                            <li><b>Unique Solution:</b> لو كل المتغيرات لها leading.</li>
+                            <li><b>Infinite Solutions:</b> لو فيه Free Variables.</li>
+                        </ul>
+                        <div class="btn-row">
+                            <button class="primary-btn try-btn" data-matrix="[[1,1,0],[1,-1,0]]">جرّب في الحاسبة (حل
+                                وحيد)</button>
+                            <button class="primary-btn try-btn" data-matrix="[[1,2,-1,0],[2,1,1,0],[1,-1,2,0]]">جرّب في
+                                الحاسبة (حلول لا نهائية)</button>
+                        </div>
+                    </li>
+
+                    <li>
+                        Homogeneous System &amp; Number of Equations &gt; Number of Variables
+                        <span class="arrow">⇒</span> Unique Solution or Infinite Solutions
+                        <div class="rtl-text">يبقى له حل وحيد وهو الحل الصفري (Trivial Solution)، أو عدد لا نهائي من
+                            الحلول.</div>
+                        <ul class="sub-list rtl-text">
+                            <li><b>Unique Solution:</b> لو كل المتغيرات لها leading.</li>
+                            <li><b>Infinite Solutions:</b> لو فيه Free Variables.</li>
+                        </ul>
+                        <div class="btn-row">
+                            <button class="primary-btn try-btn" data-matrix="[[1,1,0],[1,-1,0],[2,3,0]]">جرّب في الحاسبة
+                                (حل وحيد)</button>
+                            <button class="primary-btn try-btn" data-matrix="[[1,1,0],[2,2,0],[3,3,0]]">جرّب في الحاسبة
+                                (حلول لا نهائية)</button>
+                        </div>
+                    </li>
+                </ol>
             </div>
 
-            <div class="use-card">
-                <h3>حساب الرتبة (Rank) والاعتماد الخطي</h3>
-                <p>عدد الـ leading في الـ Row Echelon Form هو رتبة المصفوفة. بتتستخدم لمعرفة هل النظام له حل، وهل الأعمدة (Features) في البيانات معتمدة على بعضها.</p>
+            <p class="homo-extra rtl-text">
+                ملاحظات إضافية: النظام المتجانس (Homogeneous) دائماً متسق (Consistent) لأن الحل الصفري (Trivial
+                Solution) يحققه دائماً.
+                (مثال 9 في قسم الأمثلة).
+                <br>
+                القاعدة المهمة: كل Homogeneous System هو Consistent، لكن مش كل Consistent System هو Homogeneous.
+            </p>
+        </section>
+
+        <section id="ref-form" class="info-card">
+            <h2>Row-Echelon Form</h2>
+            <ol class="text-list">
+                <li>
+                    إذا وجد صف غير صفري فإن قيمة أول عنصر غير صفري تكون 1 (<u>Leading 1</u>)
+                    <table class="mx">
+                        <tr>
+                            <td>0</td>
+                            <td>1</td>
+                            <td>0</td>
+                        </tr>
+                        <tr>
+                            <td>1</td>
+                            <td>2</td>
+                            <td>-1</td>
+                        </tr>
+                        <tr>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                        </tr>
+                    </table>
+                </li>
+                <li>
+                    إذا وجدت صفوف صفرية فإنها تكون في أسفل المصفوفة
+                    <table class="mx">
+                        <tr>
+                            <td>0</td>
+                            <td>1</td>
+                            <td>0</td>
+                        </tr>
+                        <tr>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                        </tr>
+                        <tr>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                        </tr>
+                    </table>
+                </li>
+                <li>
+                    إذا وجد 2 leading متتاليين فإن الـ leading الأسفل يكون على يمين الـ leading الأعلى
+                    <table class="mx">
+                        <tr>
+                            <td>0</td>
+                            <td>1</td>
+                            <td>0</td>
+                        </tr>
+                        <tr>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>1</td>
+                        </tr>
+                        <tr>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                        </tr>
+                    </table>
+                    <table class="mx">
+                        <tr>
+                            <td>1</td>
+                            <td>0</td>
+                            <td>1</td>
+                        </tr>
+                        <tr>
+                            <td>0</td>
+                            <td>1</td>
+                            <td>0</td>
+                        </tr>
+                        <tr>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>1</td>
+                        </tr>
+                    </table>
+                    <table class="mx">
+                        <tr>
+                            <td>0</td>
+                            <td>0</td>
+                        </tr>
+                        <tr>
+                            <td>0</td>
+                            <td>0</td>
+                        </tr>
+                    </table>
+                </li>
+            </ol>
+        </section>
+
+        <section id="rref-form" class="info-card">
+            <h2>Reduced Row-Echelon Form</h2>
+            <ol class="text-list">
+                <li>المصفوفة تكون في الـ Row-Echelon Form</li>
+                <li>
+                    إذا وجد عمود به leading فإن باقي جميع عناصر العمود تساوي صفر
+                    <table class="mx">
+                        <tr>
+                            <td>1</td>
+                            <td>0</td>
+                            <td>0</td>
+                        </tr>
+                        <tr>
+                            <td>0</td>
+                            <td>1</td>
+                            <td>0</td>
+                        </tr>
+                        <tr>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                        </tr>
+                    </table>
+                    <table class="mx">
+                        <tr>
+                            <td>0</td>
+                            <td>0</td>
+                        </tr>
+                        <tr>
+                            <td>0</td>
+                            <td>0</td>
+                        </tr>
+                    </table>
+                </li>
+            </ol>
+        </section>
+
+        <section id="gaussian" class="info-card">
+            <h2>Gaussian Elimination</h2>
+            <ol class="text-list">
+                <li>حدد أول عمود غير صفري على يسار المصفوفة.</li>
+                <li>نجعل أول قيمة في العمود السابق تحديده لا تساوي صفر وذلك باستخدام العملية الثانية.</li>
+                <li>نجعل أول قيمة في العمود السابق تساوي 1 وذلك باستخدام العملية الأولى، ونسميه <u>Leading 1</u>.</li>
+                <li>نجعل القيم أسفل الـ leading أصفار وذلك باستخدام العملية الثالثة.</li>
+                <li>نعتبر الصف الأول غير موجود ثم نكرر العمليات الخمسه للوصول إلى الـ Row-Echelon Form.</li>
+            </ol>
+        </section>
+
+        <section id="gauss-jordan" class="info-card">
+            <h2>Gauss-Jordan Elimination</h2>
+            <ol class="text-list">
+                <li>حدد أول عمود غير صفري على يسار المصفوفة.</li>
+                <li>نجعل أول قيمة في العمود السابق تحديده لا تساوي صفر وذلك باستخدام العملية الثانية.</li>
+                <li>نجعل أول قيمة في العمود السابق تساوي 1 وذلك باستخدام العملية الأولى، ونسميه <u>Leading 1</u>.</li>
+                <li>نجعل باقي عناصر العمود أصفار (القيم أسفل وأعلى الـ leading) باستخدام العملية الثالثة.</li>
+                <li>نعتبر الصف الأول غير موجود ثم نكرر العمليات الخمسه للوصول إلى Reduced Row-Echelon Form.</li>
+            </ol>
+        </section>
+
+        <section id="examples" class="info-card">
+            <h2>Solved Examples</h2>
+            <p class="examples-note">اضغط على «جرّب المثال» ليتم إدخال المعاملات وحلها تلقائياً.</p>
+
+            <!-- Dynamic solved examples grid (populated automatically by renderExamples() in JS) -->
+            <div id="examplesGrid" class="examples-grid"></div>
+            <!-- End examples grid -->
+        </section>
+
+        <section id="applications" class="info-card">
+            <h2>Applications in Programming</h2>
+            <p class="examples-note">الطرق دي (Gaussian و Gauss-Jordan) من أهم الخوارزميات اللي بتتستخدم في البرمجة كل
+                يوم، حتى لو مش شايفها مباشرة. دي أشهر استخداماتها:</p>
+
+            <div class="uses-grid">
+                <div class="use-card">
+                    <h3>حل أنظمة المعادلات الخطية</h3>
+                    <p>أي برنامج محتاج يحل عدة معادلات مع بعض بيستخدم نفس الفكرة. مكتبات زي NumPy و MATLAB بتحل الأنظمة
+                        باستخدام LU Decomposition، وهي صورة منظمة من Gaussian Elimination.</p>
+                </div>
+
+                <div class="use-card">
+                    <h3>إيجاد معكوس المصفوفة (Inverse)</h3>
+                    <p>بنكتب المصفوفة جنب مصفوفة الوحدة على الشكل [ A | I ] ونطبق Gauss-Jordan، فتتحول لـ [ I | A⁻¹ ]
+                        ونطلع المعكوس مباشرة.</p>
+                </div>
+
+                <div class="use-card">
+                    <h3>حساب الرتبة (Rank) والاعتماد الخطي</h3>
+                    <p>عدد الـ leading في الـ Row Echelon Form هو رتبة المصفوفة. بتتستخدم لمعرفة هل النظام له حل، وهل
+                        الأعمدة (Features) في البيانات معتمدة على بعضها.</p>
+                </div>
+
+                <div class="use-card">
+                    <h3>تعلم الآلة والإحصاء</h3>
+                    <p>في Linear Regression بنحل المعادلات الطبيعية (XᵀX)β = Xᵀy للحصول على أفضل خط يمر بالبيانات، وده
+                        نظام خطي بيتحل بنفس الطرق.</p>
+                </div>
+
+                <div class="use-card">
+                    <h3>الرسوميات والألعاب</h3>
+                    <p>معكوس مصفوفات التحويل (Transformations) بيتستخدم لتحويل الإحداثيات بين الفضاءات، زي من إحداثيات
+                        الشاشة لإحداثيات العالم داخل اللعبة.</p>
+                </div>
+
+                <div class="use-card">
+                    <h3>الهندسة والدوائر الكهربائية</h3>
+                    <p>قوانين كيرشوف في الدوائر الكهربائية، وتحليل الشبكات وحركة المرور، كلها بتتحول لنظام معادلات خطية
+                        بيتحل بالبرنامج.</p>
+                </div>
+
+                <div class="use-card">
+                    <h3>التشفير وتصحيح الأخطاء</h3>
+                    <p>بتتستخدم نسخة من Gaussian Elimination على أعداد 0 و 1 (Field GF(2)) في فك الشفرات وتصحيح الأخطاء
+                        في أنظمة الاتصالات.</p>
+                </div>
+
+                <div class="use-card">
+                    <h3>البرمجة الخطية والتحسين (Optimization)</h3>
+                    <p>خوارزمية Simplex المستخدمة في مسائل التحسين (زي توزيع الموارد وتقليل التكلفة وجدولة المهام)
+                        بتعتمد على نفس عملية الـ Pivot بتاعة Gauss-Jordan في كل خطوة لتحديث الجدول والوصول لأفضل حل.</p>
+                </div>
             </div>
+        </section>
 
-            <div class="use-card">
-                <h3>تعلم الآلة والإحصاء</h3>
-                <p>في Linear Regression بنحل المعادلات الطبيعية (XᵀX)β = Xᵀy للحصول على أفضل خط يمر بالبيانات، وده نظام خطي بيتحل بنفس الطرق.</p>
-            </div>
+        <footer class="site-footer">
+            <h3 class="footer-title">Gaussian | Gauss-Jordan</h3>
+            <p class="footer-text">
+                A simple way to solve systems of linear equations and understand each row operation behind the answer.
+            </p>
 
-            <div class="use-card">
-                <h3>الرسوميات والألعاب</h3>
-                <p>معكوس مصفوفات التحويل (Transformations) بيتستخدم لتحويل الإحداثيات بين الفضاءات، زي من إحداثيات الشاشة لإحداثيات العالم داخل اللعبة.</p>
-            </div>
+            <h4 class="footer-heading">Explore</h4>
+            <ul class="footer-links">
+                <li><a href="#solver">Solver</a></li>
+                <li><a href="#operations">Row Operations</a></li>
+                <li><a href="#solution-types">Solution Types</a></li>
+                <li><a href="#homogeneous">Homogeneous Systems</a></li>
+                <li><a href="#ref-form">Row-Echelon Form</a></li>
+                <li><a href="#rref-form">Reduced Row-Echelon Form</a></li>
+                <li><a href="#gaussian">Gaussian Elimination</a></li>
+                <li><a href="#gauss-jordan">Gauss-Jordan Elimination</a></li>
+                <li><a href="#examples">Solved Examples</a></li>
+                <li><a href="#applications">Applications</a></li>
+            </ul>
 
-            <div class="use-card">
-                <h3>الهندسة والدوائر الكهربائية</h3>
-                <p>قوانين كيرشوف في الدوائر الكهربائية، وتحليل الشبكات وحركة المرور، كلها بتتحول لنظام معادلات خطية بيتحل بالبرنامج.</p>
-            </div>
+            <p class="footer-copy">© All Rights Reserved | Developed by Basmala Amr El-Sayed.</p>
+        </footer>
 
-            <div class="use-card">
-                <h3>التشفير وتصحيح الأخطاء</h3>
-                <p>بتتستخدم نسخة من Gaussian Elimination على أعداد 0 و 1 (Field GF(2)) في فك الشفرات وتصحيح الأخطاء في أنظمة الاتصالات.</p>
-            </div>
+    </div>
 
-            <div class="use-card">
-                <h3>البرمجة الخطية والتحسين (Optimization)</h3>
-                <p>خوارزمية Simplex المستخدمة في مسائل التحسين (زي توزيع الموارد وتقليل التكلفة وجدولة المهام) بتعتمد على نفس عملية الـ Pivot بتاعة Gauss-Jordan في كل خطوة لتحديث الجدول والوصول لأفضل حل.</p>
-            </div>
-        </div>
-    </section>
-
-    <footer class="site-footer">
-        <h3 class="footer-title">Gaussian | Gauss-Jordan</h3>
-        <p class="footer-text">
-            A simple way to solve systems of linear equations and understand each row operation behind the answer.
-        </p>
-
-        <h4 class="footer-heading">Explore</h4>
-        <ul class="footer-links">
-            <li><a href="#solver">Solver</a></li>
-            <li><a href="#operations">Row Operations</a></li>
-            <li><a href="#solution-types">Solution Types</a></li>
-            <li><a href="#homogeneous">Homogeneous Systems</a></li>
-            <li><a href="#ref-form">Row-Echelon Form</a></li>
-            <li><a href="#rref-form">Reduced Row-Echelon Form</a></li>
-            <li><a href="#gaussian">Gaussian Elimination</a></li>
-            <li><a href="#gauss-jordan">Gauss-Jordan Elimination</a></li>
-            <li><a href="#examples">Solved Examples</a></li>
-            <li><a href="#applications">Applications</a></li>
-        </ul>
-
-        <p class="footer-copy">© All Rights Reserved | Developed by Basmala Amr El-Sayed.</p>
-    </footer>
-
-</div>
-
-<script src="main.js"></script>
+    <script src="main.js"></script>
 </body>
+
 </html>

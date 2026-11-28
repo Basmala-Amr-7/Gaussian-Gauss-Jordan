@@ -710,7 +710,6 @@ function resetOutput() {
 
     renderEmptyMatrix();
 
-    statusMessage.textContent = "في انتظار إدخال المعاملات...";
 }
 
 function cloneMatrix(matrix) {
