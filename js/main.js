@@ -1,5 +1,4 @@
 "use strict";
-
 //  Start DOM Elements ---------------------------------------------
 const $ = id => document.getElementById(id);
 

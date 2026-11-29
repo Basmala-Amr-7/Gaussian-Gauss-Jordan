@@ -1,4 +1,3 @@
-
 "use strict";
 
 /* ---------- Exact fractions (BigInt) ---------- */
