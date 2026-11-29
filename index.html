@@ -5,8 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gaussian | Gauss-Jordan</title>
-    <link rel="icon" type="image/png" href="./logo.jpg">
-    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
 </head>
 
 <body>
@@ -106,12 +107,15 @@
                 <button id="solveBtn" class="primary-btn">بناء المصفوفة وحلها</button>
                 <button id="clearBtn" class="danger-btn">مسح الإدخال</button>
             </div>
+
+            <!-- تظهر حالة البرنامج من بداية فتح الصفحة -->
+            <div id="statusMessage" class="status-message" role="status" aria-live="polite">
+                في انتظار إدخال المعاملات...
+            </div>
         </section>
 
         <!-- Solution Output: Augmented matrix, final result, and step-by-step reduction (populated by JS) -->
         <section id="stepsCard" class="steps-card hidden">
-            <div id="statusMessage" class="status-message"></div>
-
             <div class="matrix-title">Augmented Matrix</div>
 
             <div class="matrix-wrapper">
@@ -124,7 +128,6 @@
 
             <div id="stepsSection" class="hidden">
                 <h3 class="steps-title">Steps</h3>
-
                 <div id="stepsGrid" class="steps-grid"></div>
             </div>
         </section>
@@ -192,7 +195,7 @@
                 <div class="case-card">
                     <div class="case-title"><span>1</span>The line L₁ intersects line L₂ at only one point. <br><br>(One
                         Solution)</div>
-                    <img src="./Unique_solution.png" alt="One Solution">
+                    <img src="./img/Unique_solution.png" alt="One Solution">
                     <div class="case-equations">
                         <div>2x + y = 4</div>
                         <div>x + y = 2</div>
@@ -204,7 +207,7 @@
                 <div class="case-card">
                     <div class="case-title"><span>2</span>The line L₁ coincides with line L₂. <br><br>(Infinite
                         Solutions)</div>
-                    <img src="./Infinite_solutions.png" alt="Infinite Solutions">
+                    <img src="./img/Infinite_solutions.png" alt="Infinite Solutions">
                     <div class="case-equations">
                         <div>2x + 2y = 4</div>
                         <div>x + y = 2</div>
@@ -215,7 +218,7 @@
 
                 <div class="case-card">
                     <div class="case-title"><span>3</span>The lines L₁, L₂ are parallel. <br><br>(No Solution)</div>
-                    <img src="./No_solution.png" alt="No Solution">
+                    <img src="./img/No_solution.png" alt="No Solution">
                     <div class="case-equations">
                         <div>x + y = 4</div>
                         <div>2x + 2y = 6</div>
@@ -297,7 +300,8 @@
             <h2>Row-Echelon Form</h2>
             <ol class="text-list">
                 <li>
-                    إذا وجد صف غير صفري فإن قيمة أول عنصر غير صفري تكون 1 (<u>Leading 1</u>)
+                    إذا وجد صف غير صفري فإن أول عنصر غير صفري يحدد بداية الصف (<u>Leading Entry</u>)؛ وفي هذا التطبيق
+                    نطبّعه إلى 1 لتسهيل عرض خطوات الحل (<u>Leading 1</u>)
                     <table class="mx">
                         <tr>
                             <td>0</td>
@@ -535,7 +539,8 @@
 
     </div>
 
-    <script src="main.js"></script>
+    <script src="./js/function.js"></script>
+    <script src="./js/main.js"></script>
 </body>
 
 </html>
