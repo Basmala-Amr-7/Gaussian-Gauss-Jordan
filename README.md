@@ -138,7 +138,7 @@ This project was developed to practice and apply:
 
 - GitHub: [Basmala-Amr-7](https://github.com/Basmala-Amr-7)
 - Project Repository: [Gaussian & Gauss-Jordan Solver](https://github.com/Basmala-Amr-7/Gaussian-Gauss-Jordan)
-- Live Demo: [Open Project](https://basmala-amr-7.github.io/Gaussian-Gauss-Jordan/)
+- Live Demo: [Open Project](https://gaussian-gauss-jordan.vercel.app)
 
 ---
 
